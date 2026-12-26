@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SyllabusLab · login-free UPSC CSE syllabus tracker + PYQ-linked recall</title>
+<meta name="description" content="Track the full UPSC CSE syllabus (Prelims GS + CSAT, Mains GS1-4, optionals), spaced-revision scheduler, PYQ drill with negative marking, recall cards and progress. 521 subtopics, 2,808 PYQs. All progress stays in your browser - no accounts, no servers.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E<rect width='32' height='32' rx='7' fill='%23103b2e'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%237fe7b2' font-family='Georgia'>S</text>%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top"><span class="mark">S</span> Syllabus<b>Lab</b></a>
+    <nav id="nav">
+      <a data-view="today" href="#today">Today</a>
+      <a data-view="syllabus" href="#syllabus">Syllabus</a>
+      <a data-view="coverage" href="#coverage">Coverage</a>
+      <a data-view="pyq" href="#pyq">PYQs</a>
+      <a data-view="recall" href="#recall">Recall</a>
+      <a data-view="progress" href="#progress">Progress</a>
+    </nav>
+    <div class="headtools">
+      <span id="countdown" class="chip"></span>
+      <details class="menu"><summary>⋯</summary>
+        <div class="menubox">
+          <button onclick="exportState()">Export backup</button>
+          <button onclick="document.getElementById('importFile').click()">Import backup</button>
+          <button class="danger" onclick="resetState()">Reset everything</button>
+          <p>Everything lives in this browser's localStorage. Export before switching devices.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<input type="file" id="importFile" accept="application/json" hidden>
+<main id="app" class="wrap"></main>
+<footer class="wrap">
+  <p><b>SyllabusLab</b> · <span id="footCount"></span> · Prelims PYQ data 2011-2026 from <a href="https://alonefounder.github.io/prelimslab/">PrelimsLab</a>. Syllabus taxonomy compiled from the official UPSC CSE syllabus; not an official UPSC product.</p>
+  <p>No accounts, no servers: your ticks, notes and scores stay in your browser. Made by <a href="https://alonefounder.github.io/">alonefounder</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
