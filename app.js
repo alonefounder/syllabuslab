@@ -33,15 +33,20 @@ function allSubs(){var a=[];DATA.subjects.forEach(function(s){s.topics.forEach(f
 function isPreSub(s){return s.paper==="gs1"||s.paper==="csat";}
 
 /* ---------- data ---------- */
+function setTxt(sel,txt){try{var e=document.querySelector(sel);if(e)e.textContent=txt;}catch(x){}}
+function bindChrome(){
+  document.querySelectorAll("#nav a").forEach(function(a){a.onclick=function(e){e.preventDefault();VIEW=a.dataset.view;location.hash="#"+VIEW;render();};});
+  var imp=$("#importFile");
+  if(imp)imp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var s=JSON.parse(r.result);if(!s.v)throw 0;S=s;save();alert("Backup imported.");render();}catch(x){alert("That file is not a SyllabusLab backup.");}};r.readAsText(f);};
+}
 function boot(){
+  bindChrome();
   fetch("data/syllabus.json").then(function(r){return r.json();}).then(function(d){
-    DATA=d; render();
-    $("#footCount").textContent=d.subjects.length+" subjects · "+allSubs().length+" subtopics · 2,808 PYQs (2011-2026)";
-    var target=new Date(d.meta.prelimsTarget+"T09:00:00+05:30"), days=Math.ceil((target-Date.now())/86400000);
-    $("#countdown").textContent=days+" days to Prelims";
-    document.querySelectorAll("#nav a").forEach(function(a){a.onclick=function(e){e.preventDefault();VIEW=a.dataset.view;location.hash="#"+VIEW;render();};});
-    $("#importFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var s=JSON.parse(r.result);if(!s.v)throw 0;S=s;save();alert("Backup imported.");render();}catch(x){alert("That file is not a SyllabusLab backup.");}};r.readAsText(f);};
+    DATA=d;
     routeFromHash();
+    setTxt("#footCount",d.subjects.length+" subjects \u00b7 "+allSubs().length+" subtopics \u00b7 2,808 PYQs (2011-2026)");
+    var target=new Date(d.meta.prelimsTarget+"T09:00:00+05:30"), days=Math.ceil((target-Date.now())/86400000);
+    setTxt("#countdown",days+" days to Prelims");
   });
   fetch("data/v1/index-slim.json").then(function(r){return r.json();}).then(function(i){INDEX=i;});
 }
@@ -92,7 +97,7 @@ function weakSpots(){
 /* ---------- render ---------- */
 function render(){
   document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.view===VIEW);});
-  var m=$("app");
+  var m=$("app");if(!m)return;
   if(VIEW==="today")renderToday(m);
   else if(VIEW==="syllabus")renderSyllabus(m);
   else if(VIEW==="coverage")renderCoverage(m);
